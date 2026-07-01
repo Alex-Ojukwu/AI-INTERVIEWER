@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: ai-interviewer-backend
+    runtime: python
+    rootDir: backend
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      # Secrets — Render will prompt you to paste these (not stored in the repo)
+      - key: GROQ_API_KEY
+        sync: false
+      - key: MONGODB_URI
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      # Non-secret defaults
+      - key: MONGODB_DB_NAME
+        value: ai_interviewer
+      - key: DEBUG
+        value: "False"
+      - key: PYTHON_VERSION
+        value: "3.11.9"

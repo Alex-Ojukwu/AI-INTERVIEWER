@@ -1,0 +1,43 @@
+# AI Virtual Interview Assistant - Backend Dependencies
+
+# Web Framework
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+python-multipart>=0.0.6
+websockets>=12.0
+
+# AI & ML
+groq>=0.9.0
+numpy>=1.24.0
+
+# TTS
+edge-tts>=6.1.9
+
+# Emotion detection
+# mediapipe>=0.10.30   # not imported by the codebase — leave disabled
+opencv-python-headless>=4.8.0
+deepface>=0.0.79
+
+# Database
+motor>=3.3.0
+
+# Data Validation
+pydantic>=2.5.0
+pydantic-settings>=2.1.0
+
+# HTTP Requests
+requests>=2.31.0
+httpx>=0.25.0
+
+# Environment Management
+python-dotenv>=1.0.0
+
+# Testing (optional for demo)
+# pytest>=7.4.0
+# pytest-asyncio>=0.21.0
+# pytest-cov>=4.1.0
+
+# Development (optional for demo)
+# black>=23.11.0
+# flake8>=6.1.0
+# mypy>=1.7.0

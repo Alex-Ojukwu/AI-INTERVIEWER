@@ -1,0 +1,12 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="xylo-gold" x1="6" y1="5" x2="26" y2="27" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fbbf24"/>
+      <stop offset="1" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="7" fill="#0c0f14"/>
+  <path d="M16 4.5 27.5 16 16 27.5 4.5 16 16 4.5Z" fill="url(#xylo-gold)" fill-opacity="0.14"/>
+  <path d="M16 4.5 27.5 16 16 27.5 4.5 16 16 4.5Z" stroke="url(#xylo-gold)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M16 11 21 16 16 21 11 16 16 11Z" fill="url(#xylo-gold)"/>
+</svg>
