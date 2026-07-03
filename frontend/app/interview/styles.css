@@ -690,24 +690,53 @@
   overflow: visible;
 }
 
-.orb-idle .orb-hue-wrap {
-  animation: orb-hue 8s ease-in-out infinite alternate;
+/* Orb glow — rendered as a separate, statically-blurred layer BEHIND the orb.
+   Previously this animated `filter: drop-shadow()` directly on .orb-hue-wrap,
+   which wraps the SVG blob whose path JS re-morphs 60x/sec. That forced iOS
+   Safari to re-rasterise two large-radius (up to 95px) shadows every frame and
+   crashed the WebContent process ("A problem repeatedly occurred") on some
+   iOS/GPU versions. Here the gradient is blurred ONCE and cached; we animate
+   only opacity + transform, which the GPU compositor handles without any
+   per-frame re-rasterisation. */
+.orb-hue-wrap::before {
+  content: "";
+  position: absolute;
+  inset: -12%;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--orb-gb) 0%, var(--orb-ga) 42%, transparent 70%);
+  filter: blur(26px);
+  opacity: 0.5;
+  z-index: -1;
+  pointer-events: none;
+  will-change: opacity, transform;
 }
 
-.orb-speaking .orb-hue-wrap {
-  animation: orb-hue 3s ease-in-out infinite alternate;
+.orb-idle .orb-hue-wrap::before {
+  animation: orb-glow-pulse 8s ease-in-out infinite alternate;
 }
 
-@keyframes orb-hue {
-  0%   { filter: drop-shadow(0 0 30px var(--orb-ga)) drop-shadow(0 0 70px var(--orb-ga)); }
-  50%  { filter: drop-shadow(0 0 42px var(--orb-gb)) drop-shadow(0 0 95px var(--orb-gb)); }
-  100% { filter: drop-shadow(0 0 35px var(--orb-gc)) drop-shadow(0 0 78px var(--orb-gc)); }
+.orb-speaking .orb-hue-wrap::before {
+  animation: orb-glow-pulse 3s ease-in-out infinite alternate;
 }
 
-/* orb-svg: JS drives the path shape entirely — no CSS animation needed on the blob */
+@keyframes orb-glow-pulse {
+  0%   { opacity: 0.4;  transform: scale(0.92); }
+  50%  { opacity: 0.72; transform: scale(1.05); }
+  100% { opacity: 0.55; transform: scale(0.98); }
+}
+
+/* orb-svg: JS drives the path shape entirely — no CSS animation needed on the blob.
+   Keep a small STATIC shadow for depth on desktop. */
 .orb-svg {
   display: block;
-  filter: drop-shadow(0 4px 24px rgba(0,0,0,0.35));
+  filter: drop-shadow(0 4px 18px rgba(0,0,0,0.32));
+}
+
+/* Touch devices (phones/tablets): remove the per-frame shadow rasterisation on
+   the morphing blob entirely — the static glow layer above already gives depth.
+   This is the change that stops the mobile-Safari render crash. */
+@media (hover: none), (pointer: coarse) {
+  .orb-svg { filter: none; }
 }
 
 
