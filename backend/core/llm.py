@@ -61,7 +61,8 @@ class InterviewLLM:
                     {"role": "user",   "content": user_prompt},
                 ],
                 temperature=0.7,
-                max_tokens=150,
+                max_tokens=1500,
+                reasoning_effort = "low",
             )
 
             question = response.choices[0].message.content.strip()
