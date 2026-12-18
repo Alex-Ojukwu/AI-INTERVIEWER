@@ -62,7 +62,7 @@ class InterviewLLM:
                 ],
                 temperature=0.7,
                 max_tokens=1500,
-                reasoning_effort = "low",
+                reasoning_effort = "none",
             )
 
             question = response.choices[0].message.content.strip()
