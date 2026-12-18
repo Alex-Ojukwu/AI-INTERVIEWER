@@ -15,7 +15,7 @@ class Settings(BaseSettings):
 
     # Groq API (LLM + Whisper)
     GROQ_API_KEY: str
-    GROQ_MODEL: str = "llama-3.3-70b-versatile"
+    GROQ_MODEL: str = "openai/gpt-oss-120b"
     GROQ_WHISPER_MODEL: str = "whisper-large-v3"
 
     # ElevenLabs TTS
